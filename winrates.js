@@ -22,26 +22,26 @@
    =========================================================== */
 
 window.ALBION_WINRATES = {
- "updated": "2026-12-06T09:20:20+00:00",
- "eventsSeen": 4334363,
- "qualifying": 244155,
- "duoFights": 62811,
- "runs": 5173,
+ "updated": "2026-12-06T09:26:26+00:00",
+ "eventsSeen": 4334805,
+ "qualifying": 244172,
+ "duoFights": 62816,
+ "runs": 5174,
  "regions": {
   "americas": {
-   "events": 1793539,
-   "kills": 87872,
-   "lastSeen": "2026-12-06T09:14:02.602554600Z"
+   "events": 1793608,
+   "kills": 87873,
+   "lastSeen": "2026-12-06T09:19:12.612403300Z"
   },
   "europe": {
-   "events": 1828363,
-   "kills": 125143,
-   "lastSeen": "2026-12-06T09:13:36.758311100Z"
+   "events": 1828685,
+   "kills": 125156,
+   "lastSeen": "2026-12-06T09:20:47.793187Z"
   },
   "asia": {
-   "events": 712765,
-   "kills": 31158,
-   "lastSeen": "2026-12-06T09:14:56.399835200Z"
+   "events": 712816,
+   "kills": 31161,
+   "lastSeen": "2026-12-06T09:21:10.949475900Z"
   }
  },
  "kills": {
@@ -276,14 +276,14 @@ window.ALBION_WINRATES = {
    "Staff of Balance": 519,
    "Carving Sword": 162,
    "Arclight Blasters": 214,
-   "Fists of Avalon": 157,
+   "Fists of Avalon": 158,
    "Demonic Staff": 824,
    "Pike": 72,
    "Grailseeker": 230,
    "Hellfire Hands": 252,
    "Hellspawn Staff": 485,
    "Whispering Bow": 79,
-   "Tombhammer": 175,
+   "Tombhammer": 176,
    "Hallowfall": 32,
    "Lifecurse Staff": 39,
    "Spirithunter": 31,
@@ -322,8 +322,8 @@ window.ALBION_WINRATES = {
    "Dagger": 610,
    "Grailseeker": 486,
    "Bloodletter": 595,
-   "Heavy Crossbow": 1930,
-   "Holy Staff": 10806,
+   "Heavy Crossbow": 1931,
+   "Holy Staff": 10807,
    "Divine Staff": 69,
    "Claymore": 2972,
    "Great Holy Staff": 486,
@@ -777,7 +777,7 @@ window.ALBION_WINRATES = {
    "Great Fire Staff": 91,
    "Arclight Blasters": 57,
    "Spirithunter": 26,
-   "Brawler Gloves": 396,
+   "Brawler Gloves": 397,
    "Ironroot Staff": 68,
    "Glaive": 28,
    "Wailing Bow": 17,
@@ -843,7 +843,7 @@ window.ALBION_WINRATES = {
    "Soulscythe": 48,
    "Carrioncaller": 88,
    "Twin Slayers": 59,
-   "Brawler Gloves": 433,
+   "Brawler Gloves": 434,
    "Prowling Staff": 72,
    "Icicle Staff": 3,
    "Lifecurse Staff": 77,
@@ -1065,7 +1065,7 @@ window.ALBION_WINRATES = {
   },
   "Bear Paws": {
    "Bow of Badon": 786,
-   "Holy Staff": 1051,
+   "Holy Staff": 1052,
    "Broadsword": 115,
    "Claymore": 245,
    "Dagger Pair": 328,
@@ -1207,8 +1207,8 @@ window.ALBION_WINRATES = {
    "Longbow": 2260,
    "Mistpiercer": 713,
    "Claymore": 10078,
-   "Holy Staff": 39251,
-   "Heavy Crossbow": 6915,
+   "Holy Staff": 39256,
+   "Heavy Crossbow": 6917,
    "Bow of Badon": 4360,
    "Bear Paws": 1747,
    "Greataxe": 1995,
@@ -1218,7 +1218,7 @@ window.ALBION_WINRATES = {
    "Blazing Staff": 994,
    "Arclight Blasters": 1739,
    "Carving Sword": 1795,
-   "Fists of Avalon": 1456,
+   "Fists of Avalon": 1458,
    "Demonic Staff": 4514,
    "Hallowfall": 1167,
    "Deathgivers": 1940,
@@ -1226,15 +1226,15 @@ window.ALBION_WINRATES = {
    "Staff of Balance": 2597,
    "Whispering Bow": 1052,
    "Hellspawn Staff": 3237,
-   "Hellfire Hands": 1831,
+   "Hellfire Hands": 1832,
    "Energy Shaper": 973,
    "Brawler Gloves": 3928,
-   "Rotcaller Staff": 458,
+   "Rotcaller Staff": 459,
    "Bloodletter": 2054,
    "Crossbow": 1448,
    "Wildfire Staff": 591,
    "Divine Staff": 267,
-   "Tombhammer": 1642,
+   "Tombhammer": 1643,
    "Great Fire Staff": 436,
    "Blight Staff": 392,
    "Permafrost Prism": 220,
@@ -1268,7 +1268,7 @@ window.ALBION_WINRATES = {
    "Bedrock Mace": 21,
    "Camlann Mace": 29,
    "Hoarfrost Staff": 28,
-   "Grovekeeper": 44,
+   "Grovekeeper": 45,
    "Locus": 1
   },
   "Divine Staff": {
@@ -1472,7 +1472,7 @@ window.ALBION_WINRATES = {
    "Icicle Staff": 4
   },
   "Cursed Staff": {
-   "Battleaxe": 637,
+   "Battleaxe": 638,
    "Warbow": 305,
    "Cursed Staff": 249,
    "Longbow": 369,
@@ -1541,7 +1541,7 @@ window.ALBION_WINRATES = {
    "Camlann Mace": 2
   },
   "Brawler Gloves": {
-   "Battleaxe": 523,
+   "Battleaxe": 524,
    "Holy Staff": 2501,
    "Bloodletter": 218,
    "Crossbow": 158,
@@ -2832,7 +2832,7 @@ window.ALBION_WINRATES = {
    "Great Arcane Staff": 1
   },
   "Hellspawn Staff": {
-   "Holy Staff": 4544,
+   "Holy Staff": 4546,
    "Cursed Staff": 204,
    "Claymore": 1035,
    "Dagger Pair": 585,
@@ -2865,7 +2865,7 @@ window.ALBION_WINRATES = {
    "Staff of Balance": 315,
    "Kingmaker": 145,
    "Battleaxe": 504,
-   "Hellfire Hands": 247,
+   "Hellfire Hands": 248,
    "Pike": 66,
    "Prowling Staff": 138,
    "Redemption Staff": 95,
@@ -2890,7 +2890,7 @@ window.ALBION_WINRATES = {
    "Deathgivers": 246,
    "Permafrost Prism": 49,
    "Glacial Staff": 113,
-   "Rotcaller Staff": 70,
+   "Rotcaller Staff": 71,
    "Lifecurse Staff": 40,
    "Hoarfrost Staff": 3,
    "Black Monk Stave": 13,
@@ -2970,7 +2970,7 @@ window.ALBION_WINRATES = {
   },
   "Rotcaller Staff": {
    "Hellspawn Staff": 65,
-   "Holy Staff": 495,
+   "Holy Staff": 496,
    "Blight Staff": 4,
    "Great Holy Staff": 24,
    "Crystal Reaper": 23,
@@ -2997,7 +2997,7 @@ window.ALBION_WINRATES = {
    "Heavy Crossbow": 62,
    "Bear Paws": 40,
    "Cursed Staff": 27,
-   "Fists of Avalon": 39,
+   "Fists of Avalon": 40,
    "Lifecurse Staff": 5,
    "Twin Slayers": 24,
    "Blazing Staff": 18,
@@ -3163,9 +3163,9 @@ window.ALBION_WINRATES = {
   "Hellfire Hands": {
    "Blight Staff": 29,
    "Realmbreaker": 18,
-   "Holy Staff": 2067,
+   "Holy Staff": 2068,
    "Forcepulse Bracers": 28,
-   "Heavy Crossbow": 329,
+   "Heavy Crossbow": 330,
    "Warbow": 207,
    "Fists of Avalon": 79,
    "Black Monk Stave": 16,
@@ -3184,7 +3184,7 @@ window.ALBION_WINRATES = {
    "Hellfire Hands": 123,
    "Infernal Scythe": 31,
    "Grailseeker": 102,
-   "Demonic Staff": 200,
+   "Demonic Staff": 201,
    "Great Holy Staff": 88,
    "Tombhammer": 76,
    "Rotcaller Staff": 29,
@@ -3222,7 +3222,7 @@ window.ALBION_WINRATES = {
    "Great Fire Staff": 34,
    "Glacial Staff": 49,
    "Soulscythe": 50,
-   "Grovekeeper": 5,
+   "Grovekeeper": 6,
    "Wailing Bow": 6,
    "Dawnsong": 13,
    "Hoarfrost Staff": 4,
@@ -3230,7 +3230,7 @@ window.ALBION_WINRATES = {
   },
   "Ironroot Staff": {
    "Dagger Pair": 173,
-   "Holy Staff": 1202,
+   "Holy Staff": 1203,
    "Great Holy Staff": 62,
    "Prowling Staff": 50,
    "Heavy Crossbow": 200,
@@ -3252,7 +3252,7 @@ window.ALBION_WINRATES = {
    "Realmbreaker": 11,
    "Spirithunter": 9,
    "Crossbow": 34,
-   "Demonic Staff": 192,
+   "Demonic Staff": 193,
    "Bloodletter": 48,
    "Glaive": 25,
    "Fists of Avalon": 54,
@@ -7874,7 +7874,7 @@ window.ALBION_WINRATES = {
    "Arclight Blasters + Bow of Badon": 11,
    "Blazing Staff + Staff of Balance": 20,
    "Hellspawn Staff + Ironroot Staff": 6,
-   "Hellfire Hands + Holy Staff": 77,
+   "Hellfire Hands + Holy Staff": 78,
    "Claymore + Hellspawn Staff": 2,
    "Brawler Gloves + Staff of Balance": 2,
    "Wailing Bow + Warbow": 2,
@@ -7933,7 +7933,7 @@ window.ALBION_WINRATES = {
    "Hallowfall + Infernal Scythe": 2,
    "Tombhammer + Whispering Bow": 2,
    "Holy Staff + Wildfire Staff": 15,
-   "Holy Staff + Rotcaller Staff": 29,
+   "Holy Staff + Rotcaller Staff": 30,
    "Holy Staff + Twin Slayers": 19,
    "Heron Spear + Holy Staff": 5,
    "Crossbow + Mistpiercer": 2,
@@ -9785,7 +9785,8 @@ window.ALBION_WINRATES = {
    "Permafrost Prism + Pike": 1,
    "Crossbow + Twin Slayers": 1,
    "Dagger + Soulscythe": 2,
-   "Cursed Staff + Tombhammer": 1
+   "Cursed Staff + Tombhammer": 1,
+   "Fists of Avalon + Tombhammer": 1
   },
   "Brawler Gloves + Dagger Pair": {
    "Bloodletter + Crossbow": 2,
@@ -12098,7 +12099,7 @@ window.ALBION_WINRATES = {
    "Dagger Pair + Warbow": 1,
    "Carrioncaller + Whispering Bow": 1,
    "Crossbow + Soulscythe": 1,
-   "Grovekeeper + Heavy Crossbow": 1
+   "Grovekeeper + Heavy Crossbow": 2
   },
   "Broadsword + Ironroot Staff": {
    "Blight Staff + Greataxe": 1,
@@ -21284,7 +21285,7 @@ window.ALBION_WINRATES = {
    "Glacial Staff + Staff of Balance": 2,
    "Heavy Crossbow + Staff of Balance": 1,
    "Brawler Gloves + Brawler Gloves": 1,
-   "Demonic Staff + Holy Staff": 4,
+   "Demonic Staff + Holy Staff": 5,
    "Great Holy Staff + Hellspawn Staff": 1,
    "Hellspawn Staff + Holy Staff": 4,
    "Broadsword + Holy Staff": 1,
