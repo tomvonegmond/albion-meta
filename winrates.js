@@ -22,21 +22,21 @@
    =========================================================== */
 
 window.ALBION_WINRATES = {
- "updated": "2026-12-22T10:00:23+00:00",
- "eventsSeen": 4493936,
- "qualifying": 253021,
- "duoFights": 65014,
- "runs": 5310,
+ "updated": "2026-12-22T10:05:53+00:00",
+ "eventsSeen": 4494390,
+ "qualifying": 253038,
+ "duoFights": 65017,
+ "runs": 5311,
  "regions": {
   "americas": {
-   "events": 1864674,
+   "events": 1864708,
    "kills": 91433,
-   "lastSeen": "2026-12-22T09:52:58.665953200Z"
+   "lastSeen": "2026-12-22T10:00:09.142958Z"
   },
   "europe": {
-   "events": 1887242,
-   "kills": 129076,
-   "lastSeen": "2026-12-22T09:53:22.979082500Z"
+   "events": 1887662,
+   "kills": 129093,
+   "lastSeen": "2026-12-22T09:59:18.209056800Z"
   },
   "asia": {
    "events": 742324,
@@ -121,7 +121,7 @@ window.ALBION_WINRATES = {
    "Bow of Badon": 234,
    "Battleaxe": 491,
    "Claymore": 395,
-   "Holy Staff": 1451,
+   "Holy Staff": 1453,
    "Carrioncaller": 75,
    "Brawler Gloves": 245,
    "Whispering Bow": 88,
@@ -323,9 +323,9 @@ window.ALBION_WINRATES = {
    "Grailseeker": 514,
    "Bloodletter": 619,
    "Heavy Crossbow": 2006,
-   "Holy Staff": 11346,
+   "Holy Staff": 11347,
    "Divine Staff": 74,
-   "Claymore": 3143,
+   "Claymore": 3144,
    "Great Holy Staff": 505,
    "Bow of Badon": 965,
    "Dagger Pair": 1953,
@@ -930,7 +930,7 @@ window.ALBION_WINRATES = {
   "Bow of Badon": {
    "Mistpiercer": 258,
    "Crossbow": 152,
-   "Bow of Badon": 1719,
+   "Bow of Badon": 1721,
    "Greataxe": 628,
    "Hellfire Hands": 211,
    "Whispering Bow": 225,
@@ -1206,10 +1206,10 @@ window.ALBION_WINRATES = {
    "Battleaxe": 3621,
    "Longbow": 2347,
    "Mistpiercer": 725,
-   "Claymore": 10563,
-   "Holy Staff": 40760,
+   "Claymore": 10568,
+   "Holy Staff": 40765,
    "Heavy Crossbow": 7147,
-   "Bow of Badon": 4501,
+   "Bow of Badon": 4503,
    "Bear Paws": 1799,
    "Greataxe": 2085,
    "Dagger Pair": 6328,
@@ -1612,7 +1612,7 @@ window.ALBION_WINRATES = {
   "Carving Sword": {
    "Heron Spear": 78,
    "Bow of Badon": 662,
-   "Holy Staff": 1695,
+   "Holy Staff": 1696,
    "Arclight Blasters": 129,
    "Carving Sword": 224,
    "Fists of Avalon": 138,
@@ -1817,7 +1817,7 @@ window.ALBION_WINRATES = {
   },
   "Tombhammer": {
    "Bear Paws": 109,
-   "Bloodletter": 96,
+   "Bloodletter": 97,
    "Bow of Badon": 267,
    "Holy Staff": 1106,
    "Bedrock Mace": 6,
@@ -2235,7 +2235,7 @@ window.ALBION_WINRATES = {
    "Forcepulse Bracers": 17,
    "Longbow": 718,
    "Lifecurse Staff": 47,
-   "Dagger Pair": 349,
+   "Dagger Pair": 350,
    "Whispering Bow": 132,
    "Bow of Badon": 478,
    "Energy Shaper": 62,
@@ -2461,7 +2461,7 @@ window.ALBION_WINRATES = {
    "Heavy Crossbow": 58,
    "Blazing Staff": 40,
    "Ironroot Staff": 10,
-   "Dagger": 64,
+   "Dagger": 65,
    "Mistpiercer": 33,
    "Heron Spear": 28,
    "Hellfire Hands": 33,
@@ -2493,8 +2493,8 @@ window.ALBION_WINRATES = {
   "Kingmaker": {
    "Warbow": 85,
    "Bow of Badon": 335,
-   "Holy Staff": 658,
-   "Claymore": 150,
+   "Holy Staff": 659,
+   "Claymore": 151,
    "Deathgivers": 49,
    "Blazing Staff": 61,
    "Battleaxe": 229,
@@ -2586,7 +2586,7 @@ window.ALBION_WINRATES = {
    "Deathgivers": 160,
    "Bear Paws": 123,
    "Grailseeker": 96,
-   "Dagger Pair": 383,
+   "Dagger Pair": 384,
    "Carving Sword": 113,
    "Warbow": 312,
    "Mistpiercer": 41,
@@ -2631,7 +2631,7 @@ window.ALBION_WINRATES = {
   "Prowling Staff": {
    "Bow of Badon": 120,
    "Wildfire Staff": 28,
-   "Holy Staff": 1602,
+   "Holy Staff": 1605,
    "Hellspawn Staff": 134,
    "Brawler Gloves": 128,
    "Blazing Staff": 55,
@@ -2647,7 +2647,7 @@ window.ALBION_WINRATES = {
    "Carrioncaller": 53,
    "Dagger Pair": 261,
    "Glaive": 55,
-   "Claymore": 402,
+   "Claymore": 405,
    "Demonic Staff": 225,
    "Carving Sword": 100,
    "Longbow": 131,
@@ -2655,7 +2655,7 @@ window.ALBION_WINRATES = {
    "Cursed Staff": 126,
    "Glacial Staff": 49,
    "Battleaxe": 214,
-   "Bloodletter": 130,
+   "Bloodletter": 131,
    "Great Holy Staff": 78,
    "Prowling Staff": 106,
    "Whispering Bow": 39,
@@ -2834,7 +2834,7 @@ window.ALBION_WINRATES = {
    "Great Arcane Staff": 1
   },
   "Hellspawn Staff": {
-   "Holy Staff": 4668,
+   "Holy Staff": 4669,
    "Cursed Staff": 215,
    "Claymore": 1075,
    "Dagger Pair": 600,
@@ -3202,7 +3202,7 @@ window.ALBION_WINRATES = {
    "Greataxe": 154,
    "Cursed Staff": 141,
    "Staff of Balance": 161,
-   "Dagger": 133,
+   "Dagger": 134,
    "Great Arcane Staff": 23,
    "Twin Slayers": 54,
    "Broadsword": 60,
@@ -4403,7 +4403,7 @@ window.ALBION_WINRATES = {
    "Crystal Reaper + Fists of Avalon": 1
   },
   "Claymore + Holy Staff": {
-   "Claymore + Holy Staff": 1938,
+   "Claymore + Holy Staff": 1939,
    "Heavy Crossbow + Holy Staff": 479,
    "Dagger Pair + Holy Staff": 607,
    "Demonic Staff + Holy Staff": 889,
@@ -6563,7 +6563,7 @@ window.ALBION_WINRATES = {
    "Claymore + Heavy Crossbow": 2,
    "Hellspawn Staff + Redemption Staff": 1,
    "Crystal Reaper + Deathgivers": 1,
-   "Bow of Badon + Bow of Badon": 11,
+   "Bow of Badon + Bow of Badon": 12,
    "Brawler Gloves + Dagger Pair": 1,
    "Deathgivers + Hallowfall": 2,
    "Wailing Bow + Warbow": 1,
@@ -7022,7 +7022,7 @@ window.ALBION_WINRATES = {
   },
   "Holy Staff + Kingmaker": {
    "Bow of Badon + Warbow": 2,
-   "Claymore + Holy Staff": 52,
+   "Claymore + Holy Staff": 53,
    "Deathgivers + Holy Staff": 5,
    "Dagger + Grailseeker": 5,
    "Claymore + Tombhammer": 3,
