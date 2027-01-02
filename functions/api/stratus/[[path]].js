@@ -16,6 +16,12 @@ const out = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers
 const str = (v, n) => (typeof v === 'string' ? v.slice(0, n) : ''), nick = (v) => str(v, 40).normalize('NFKC').replace(/[^\p{L}\p{N} _.-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 16)
 const same = (a, b) => { const e = new TextEncoder(), x = e.encode(a), y = e.encode(b); let d = x.length ^ y.length; for (let i = 0; i < y.length; i++) d |= (x[i] ?? 0) ^ y[i]; return d === 0 }
 let ready = false
+// GET /api/stratus/status: is the server part switched on? Says only yes or no, never a value.
+export async function onRequestGet({ env, params }) {
+  if ((params.path ?? []).join('/') !== 'status') return out({ error: 'what' }, 404)
+  let db = false; try { db = !!(env.STRATUS_DB && await env.STRATUS_DB.prepare('SELECT 1 AS a').first()) } catch { /* bound but not reachable */ }
+  return out({ name: 'Stratus', function: true, db, admin: !!env.STRATUS_ADMIN, online: db })
+}
 export async function onRequestPost({ request, env, params }) {
   const db = env.STRATUS_DB; if (!db) return out({ error: 'setup' }, 503)
   const from = request.headers.get('origin'); if (from && new URL(from).host !== new URL(request.url).host) return out({ error: 'origin' }, 403)
