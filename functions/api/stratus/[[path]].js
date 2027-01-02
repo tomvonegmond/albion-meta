@@ -10,7 +10,11 @@ const SQL = [
   'CREATE TABLE IF NOT EXISTS film(n INTEGER PRIMARY KEY AUTOINCREMENT,t INTEGER,ver TEXT,about TEXT,size INTEGER,d TEXT)',
   'CREATE TABLE IF NOT EXISTS tex(n INTEGER PRIMARY KEY AUTOINCREMENT,t INTEGER,name TEXT,about TEXT,size INTEGER,parts INTEGER,open INTEGER DEFAULT 0)',
   'CREATE TABLE IF NOT EXISTS texd(n INTEGER,i INTEGER,d TEXT,PRIMARY KEY(n,i))',
-  'CREATE TABLE IF NOT EXISTS lim(k TEXT PRIMARY KEY,c INTEGER,t INTEGER)']
+  'CREATE TABLE IF NOT EXISTS lim(k TEXT PRIMARY KEY,c INTEGER,t INTEGER)',
+  // infamy: v now, best ever, w wins, l losses. fight: who sat where; fp: who came and what he says about the end (-1 nothing yet, 0 blue, 1 red, 2 draw, 9 the host has left)
+  'CREATE TABLE IF NOT EXISTS inf(id TEXT PRIMARY KEY,v INTEGER DEFAULT 0,best INTEGER DEFAULT 0,w INTEGER DEFAULT 0,l INTEGER DEFAULT 0)', 'CREATE INDEX IF NOT EXISTS iv ON inf(v)',
+  'CREATE TABLE IF NOT EXISTS fight(id TEXT PRIMARY KEY,t INTEGER,e INTEGER DEFAULT 0,host TEXT,seats TEXT,k TEXT,done INTEGER DEFAULT 0)', 'CREATE INDEX IF NOT EXISTS fk ON fight(k,t)', 'CREATE INDEX IF NOT EXISTS fe ON fight(done,e)',
+  'CREATE TABLE IF NOT EXISTS fp(f TEXT,p TEXT,s INTEGER,w INTEGER DEFAULT -1,g INTEGER DEFAULT 0,PRIMARY KEY(f,p))']
 const HERE = 15000, WAIT = 20000, MODES = ['coop', 'duel'], rnd = (n) => [...crypto.getRandomValues(new Uint8Array(n))].map((b) => b.toString(16).padStart(2, '0')).join('')
 const out = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } })
 const str = (v, n) => (typeof v === 'string' ? v.slice(0, n) : ''), nick = (v) => str(v, 40).normalize('NFKC').replace(/[^\p{L}\p{N} _.-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 16)
@@ -59,10 +63,10 @@ export async function onRequestPost({ request, env, params }) {
       // still here; what came for me since last time; who else is here
       const st = ['menu', 'lobby', 'queue', 'fight'].includes(b.st) ? b.st : 'menu'
       if (now - me.seen > 8000 || me.st !== st) await q('UPDATE p SET seen=?,st=? WHERE id=?', now, st, me.id).run()
-      if (Math.random() < 0.01) await db.batch([q('DELETE FROM m WHERE t<?', now - 120_000), q('DELETE FROM lim WHERE t<?', now - 86_400_000)])
+      if (Math.random() < 0.01) await db.batch([q('DELETE FROM m WHERE t<?', now - 120_000), q('DELETE FROM lim WHERE t<?', now - 86_400_000), q('DELETE FROM fp WHERE f IN (SELECT id FROM fight WHERE t<?)', now - 172_800_000), q('DELETE FROM fight WHERE t<?', now - 172_800_000)])
       if (me.q) await pair(q, db, me.q, now)
       const r = { now, mail: (await q('SELECT n,a,k,d FROM m WHERE b=? AND n>? ORDER BY n LIMIT 60', me.id, b.last | 0).all()).results, q: (await q('SELECT q FROM p WHERE id=?', me.id).first()).q }
-      if (b.list) { r.on = (await q('SELECT id,name,st FROM p WHERE seen>? AND id<>? ORDER BY name COLLATE NOCASE LIMIT 200', now - HERE, me.id).all()).results
+      if (b.list) { r.on = (await q('SELECT p.id,name,st,IFNULL(v,0) v FROM p LEFT JOIN inf ON inf.id=p.id WHERE seen>? AND p.id<>? ORDER BY name COLLATE NOCASE LIMIT 200', now - HERE, me.id).all()).results
         r.friends = (await q(`SELECT p.id,p.name,CASE WHEN p.seen>?1 THEN p.st ELSE '' END st,f.ok,f.a=?2 mine FROM f JOIN p ON p.id=CASE WHEN f.a=?2 THEN f.b ELSE f.a END WHERE f.a=?2 OR f.b=?2`, now - HERE, me.id).all()).results; r.wait = (await q(`SELECT COUNT(*) c FROM p WHERE q<>'' AND seen>?`, now - HERE).first()).c }
       return out(r)
     }
@@ -79,6 +83,27 @@ export async function onRequestPost({ request, env, params }) {
       const k = str(b.k, 8), d = JSON.stringify(b.d ?? null); if (!['invite', 'yes', 'no', 'leave', 'sig'].includes(k) || d.length > 20_000) return out({ error: 'mail' }, 400)
       if (await many('m' + me.id, 240, 60)) return out({ error: 'slow' }, 429); await q('INSERT INTO m(a,b,k,d,t) VALUES(?,?,?,?,?)', me.id, str(b.to, 40), k, d, now).run(); return out({})
     }
+    // ---- infamy. The host opens a fight, everybody who is really in it joins with his own key, and at the end everybody says who won
+    if (what === 'fight') {
+      const seats = Array.isArray(b.seats) && b.seats.length === 4 ? b.seats.map((x) => str(x, 40) || null) : null, ids = seats?.filter(Boolean) ?? []; if (!ids.includes(me.id) || new Set(ids).size !== ids.length) return out({ error: 'seats' }, 400)
+      if (await many('g' + me.id, 60, 3600)) return out({ error: 'slow' }, 429)
+      const f = rnd(8), k = [ids.filter((x) => seats.indexOf(x) < 2).sort().join(), ids.filter((x) => seats.indexOf(x) > 1).sort().join()].sort().join('|')
+      await db.batch([q('INSERT INTO fight(id,t,host,seats,k) VALUES(?,?,?,?,?)', f, now, me.id, JSON.stringify(seats), k), q('INSERT INTO fp(f,p,s) VALUES(?,?,?)', f, me.id, seats.indexOf(me.id))]); return out({ f })
+    }
+    if (what === 'fight/join') {
+      const f = await q('SELECT * FROM fight WHERE id=? AND done=0 AND t>?', str(b.f, 20), now - 60_000).first(), i = f ? JSON.parse(f.seats).indexOf(me.id) : -1; if (i < 0) return out({ error: 'gone' }, 404)
+      await q('INSERT OR IGNORE INTO fp(f,p,s) VALUES(?,?,?)', f.id, me.id, i).run(); return out({})
+    }
+    if (what === 'fight/end') {
+      const f = await q('SELECT * FROM fight WHERE id=?', str(b.f, 20)).first(), w = [0, 1, 2, 9].includes(b.w) ? b.w : 2; if (!f || now - f.t < MIN) return out({ error: 'gone' }, 404)
+      if (!f.done) { await db.batch([q('UPDATE fp SET w=? WHERE f=? AND p=? AND w=-1', w, f.id, me.id), q('UPDATE fight SET e=? WHERE id=? AND e=0', now, f.id)]); await settle(q, db, f, now) }
+      const g = await q('SELECT g FROM fp WHERE f=? AND p=?', f.id, me.id).first(); return out({ done: (await q('SELECT done FROM fight WHERE id=?', f.id).first()).done, g: g?.g ?? 0 })
+    }
+    if (what === 'top') {
+      for (const f of (await q('SELECT * FROM fight WHERE done=0 AND e>0 AND e<? LIMIT 5', now - LATE).all()).results) await settle(q, db, f, now)
+      const mine = await q('SELECT v,best,w,l FROM inf WHERE id=?', me.id).first() ?? { v: 0, best: 0, w: 0, l: 0 }
+      return out({ top: (await q('SELECT p.name,p.id=?1 me,v,w,l FROM inf JOIN p ON p.id=inf.id WHERE v>0 ORDER BY v DESC,w DESC LIMIT 100', me.id).all()).results, mine: { ...mine, place: mine.v ? (await q('SELECT COUNT(*) c FROM inf WHERE v>?', mine.v).first()).c + 1 : 0 } })
+    }
     if (what === 'film') {   // only when the player has switched it on
       const d = JSON.stringify(b.film ?? null); if (d.length < 200 || d.length > 1_500_000) return out({ error: 'size' }, 413); if (await many('u' + me.id, 30, 86400)) return out({ error: 'slow' }, 429)
       if ((await q('SELECT SUM(size) s FROM film').first()).s > 3e8) return out({ error: 'full' }, 507)
@@ -86,6 +111,23 @@ export async function onRequestPost({ request, env, params }) {
     }
     return out({ error: 'what' }, 404)
   } catch (e) { return out({ error: 'server', why: str(String(e?.message ?? e), 120) }, 500) }
+}
+// Beaten by players: 10% of your infamy is gone. Winners: 100 and 10% of what the losers have on average. Against bots only: 25 for a win, ten times a day, nothing to lose.
+const MIN = 20000, LATE = 90000, WIN = 100, SHARE = 0.1, BOT = 25, BOTS = 10, SAME = 5
+async function settle(q, db, f, now) {
+  const P = (await q('SELECT fp.p,s,fp.w w,IFNULL(v,0) v FROM fp LEFT JOIN inf ON inf.id=fp.p WHERE f=?', f.id).all()).results, said = P.filter((x) => x.w >= 0), e = f.e || now
+  if (!said.length || (said.length < P.length && now - e < LATE)) return
+  if (!(await q('UPDATE fight SET done=1 WHERE id=? AND done=0', f.id).run()).meta.changes) return   // only one of us counts it
+  const votes = {}; for (const x of said) votes[x.w] = (votes[x.w] ?? 0) + 1; const [a, b] = Object.entries(votes).sort((x, y) => y[1] - x[1]); if (b && a[1] === b[1]) return   // they say different things: it does not count
+  const w = +a[0], real = new Set(P.map((x) => x.s >> 1)).size === 2, S = [], day = now - 86_400_000
+  const give = (x, d, won) => { const g = Math.max(-x.v, Math.round(d)); S.push(q('INSERT INTO inf(id,v,best,w,l) VALUES(?1,MAX(0,?2),MAX(0,?2),?3,?4) ON CONFLICT(id) DO UPDATE SET v=MAX(0,v+?2),best=MAX(best,v+?2),w=w+?3,l=l+?4', x.p, g, won ? 1 : 0, won ? 0 : 1), q('UPDATE fp SET g=? WHERE f=? AND p=?', g, f.id, x.p)) }
+  if (w === 9) { const h = P.find((x) => x.p === f.host); if (h && real) give(h, -h.v * SHARE, false) }
+  else if (w < 2) {
+    const won = P.filter((x) => x.s >> 1 === w && x.w === w), lost = P.filter((x) => x.s >> 1 !== w)
+    if (real) { if ((await q('SELECT COUNT(*) c FROM fight WHERE k=? AND t>? AND done=1', f.k, day).first()).c > SAME) return; const pot = lost.reduce((n, x) => n + x.v, 0) / lost.length * SHARE; for (const x of won) give(x, WIN + pot, true); for (const x of lost) give(x, -x.v * SHARE, false) }
+    else for (const x of won) if ((await q('SELECT COUNT(*) c FROM fp JOIN fight ON fight.id=fp.f WHERE fp.p=? AND g=? AND fight.t>?', x.p, BOT, day).first()).c < BOTS) give(x, BOT, true)
+  }
+  if (S.length) await db.batch(S)
 }
 // Four together at once; when somebody has waited 20 s, whoever is there, and bots take the empty places. Alone too: then it is a fight with three bots.
 async function pair(q, db, mode, now) {
