@@ -46,11 +46,11 @@
 <script src="tab.js?v=25"></script>
 <script>
 // The game lies here encrypted. The password opens it in this browser; the helper (sw.js) then serves it under /stratus/play/.
-const CACHE = 'stratus-25-fc7dab5614', $ = (i) => document.getElementById(i), say = (t) => { $('m').textContent = t }
+const CACHE = 'stratus-25-90c4e414ce', $ = (i) => document.getElementById(i), say = (t) => { $('m').textContent = t }
 const go = () => location.replace('/stratus/play/')
 async function helper() { await navigator.serviceWorker.register('/stratus/sw.js', { scope: '/stratus/' }); const r = await navigator.serviceWorker.ready; if (!navigator.serviceWorker.controller) await new Promise((q) => { navigator.serviceWorker.addEventListener('controllerchange', q, { once: true }); setTimeout(q, 3000) }); return r }
 async function open_(pw) {
-  const [b] = await Promise.all([fetch('pack.bin?v=fc7dab5614').then((r) => { if (!r.ok) throw new Error('net'); return r.arrayBuffer() }), helper()]), u = new Uint8Array(b)
+  const [b] = await Promise.all([fetch('pack.bin?v=90c4e414ce').then((r) => { if (!r.ok) throw new Error('net'); return r.arrayBuffer() }), helper()]), u = new Uint8Array(b)
   const k0 = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey'])
   const k = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: u.slice(0, 16), iterations: 600000 }, k0, { name: 'AES-GCM', length: 256 }, false, ['decrypt'])
   let d; try { d = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u.slice(16, 28) }, k, u.slice(28)) } catch { return false }
