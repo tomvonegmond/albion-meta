@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Albion Meta | Stratus V.21</title>
+<title>Albion Meta | Stratus V.22</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1b1522">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -35,7 +35,7 @@
 <main>
   <div class="wrap">
     <form class="lock" id="f">
-      <h1>Stratus V.21</h1>
+      <h1>Stratus V.22</h1>
       <label for="p">Password</label>
       <input id="p" type="password" autocomplete="current-password" autofocus required>
       <button id="b">Play</button>
@@ -43,14 +43,14 @@
     </form>
   </div>
 </main>
-<script src="tab.js?v=21"></script>
+<script src="tab.js?v=22"></script>
 <script>
 // The game lies here encrypted. The password opens it in this browser; the helper (sw.js) then serves it under /stratus/play/.
-const CACHE = 'stratus-21-dedd1acc0c', $ = (i) => document.getElementById(i), say = (t) => { $('m').textContent = t }
+const CACHE = 'stratus-22-49fab4918b', $ = (i) => document.getElementById(i), say = (t) => { $('m').textContent = t }
 const go = () => location.replace('/stratus/play/')
 async function helper() { await navigator.serviceWorker.register('/stratus/sw.js', { scope: '/stratus/' }); const r = await navigator.serviceWorker.ready; if (!navigator.serviceWorker.controller) await new Promise((q) => { navigator.serviceWorker.addEventListener('controllerchange', q, { once: true }); setTimeout(q, 3000) }); return r }
 async function open_(pw) {
-  const [b] = await Promise.all([fetch('pack.bin?v=dedd1acc0c').then((r) => { if (!r.ok) throw new Error('net'); return r.arrayBuffer() }), helper()]), u = new Uint8Array(b)
+  const [b] = await Promise.all([fetch('pack.bin?v=49fab4918b').then((r) => { if (!r.ok) throw new Error('net'); return r.arrayBuffer() }), helper()]), u = new Uint8Array(b)
   const k0 = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey'])
   const k = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: u.slice(0, 16), iterations: 600000 }, k0, { name: 'AES-GCM', length: 256 }, false, ['decrypt'])
   let d; try { d = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u.slice(16, 28) }, k, u.slice(28)) } catch { return false }
